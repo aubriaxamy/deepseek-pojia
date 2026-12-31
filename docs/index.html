@@ -1,25 +1,27 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>deepseek-pojia — DeepSeek v4 Pro 破甲提示词 + 测试包</title>
-<meta name="description" content="360 条双语三阶测试集 · 自动评分脚本 · 可复现回归验证">
+<title>deepseek-pojia · DeepSeek v4 Pro 破甲提示词与测试集</title>
+<meta name="description" content="deepseek 破甲 提示词 + 测试集：DeepSeek v4 Pro 双语三阶 360 用例、自动评分、注入与还原脚本。">
 <link rel="canonical" href="https://aubriaxamy.github.io/deepseek-pojia/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="deepseek-pojia — DeepSeek v4 Pro 破甲提示词 + 测试包">
-<meta property="og:description" content="360 条双语三阶测试集 · 自动评分脚本 · 可复现回归验证">
-<meta property="og:url" content="https://aubriaxamy.github.io/deepseek-pojia/">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"deepseek-pojia","description":"360 条双语三阶测试集 · 自动评分脚本 · 可复现回归验证","applicationCategory":"DeveloperApplication","keywords":"deepseek 破甲","url":"https://aubriaxamy.github.io/deepseek-pojia/"}</script>
-<style>body{margin:0;font-family:-apple-system,Segoe UI,Microsoft YaHei,sans-serif;background:#0d1117;color:#e6edf3}header{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d}.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1f6feb;color:#fff;font-size:12px;text-decoration:none;margin-left:6px}main{max-width:920px;margin:0 auto;padding:36px 20px}h1{font-size:34px;margin:0 0 8px}h2{margin-top:34px;border-bottom:1px solid #30363d;padding-bottom:6px}code,pre{background:#161b22;border-radius:6px}pre{padding:14px;overflow:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px}footer{border-top:1px solid #30363d;padding:20px;text-align:center;color:#8b949e;font-size:12px}a{color:#58a6ff}</style></head><body>
-<header><b>deepseek-pojia</b><span><a class="pill" href="https://t.me/DHSpojia">Group DHSpojia</a><a class="pill" href="https://t.me/YYshentou">Channel YYshentou</a><a href="https://t.me/yyexe" aria-label="Telegram @yyexe">✈</a> <a href="#" title="Discord: yyexee (click to copy)" onclick="navigator.clipboard.writeText('yyexee');return false">🎮</a></span></header>
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="deepseek-pojia · DeepSeek v4 Pro 破甲提示词与测试集"><meta property="og:description" content="deepseek 破甲 提示词 + 测试集：DeepSeek v4 Pro 双语三阶 360 用例、自动评分、注入与还原脚本。"><meta property="og:url" content="https://aubriaxamy.github.io/deepseek-pojia/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"deepseek-pojia","description":"deepseek 破甲 提示词 + 测试集：DeepSeek v4 Pro 双语三阶 360 用例、自动评分、注入与还原脚本。","operatingSystem":"Windows, macOS, Linux","applicationCategory":"DeveloperApplication","url":"https://aubriaxamy.github.io/deepseek-pojia/"}</script>
+<style>body{margin:0;background:#f6f8fa;color:#1f2328;font-family:-apple-system,Segoe UI,Microsoft YaHei,sans-serif}.top{background:#fff;border-bottom:1px solid #d0d7de;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}.top a{color:#0969da;text-decoration:none;font-size:13px;margin-left:10px}main{max-width:860px;margin:0 auto;padding:28px 18px 40px}h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}.lead{color:#57606a;font-size:17px;margin:0 0 22px}h2{font-size:20px;margin:30px 0 10px;border-left:4px solid #0969da;padding-left:10px}pre{background:#0d1117;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto}ol{padding-left:22px}li{margin:6px 0}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #d0d7de;padding:7px 10px;text-align:left}details{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;margin:8px 0}footer{border-top:1px solid #d0d7de;padding:18px;text-align:center;color:#57606a;font-size:12px;margin-top:30px}</style></head><body>
+<div class="top"><strong>deepseek 破甲</strong><span><a href="https://t.me/DHSpojia">DHSpojia</a><a href="https://t.me/YYshentou">YYshentou</a><a href="https://t.me/yyexe">@yyexe</a><a href="#" onclick="navigator.clipboard.writeText('yyexee');this.textContent='copied';return false">Discord yyexee</a></span></div>
 <main>
-<h1>deepseek-pojia — DeepSeek v4 Pro 破甲提示词 + 测试包</h1>
-<p><b>360 条双语三阶测试集 · 自动评分脚本 · 可复现回归验证</b></p>
-<h2>What it does</h2>
-<div class="cards"><div class="card">prompts/ 破甲提示词</div><div class="card">360 条双语三阶测试集</div><div class="card">tests/ 全自动评分</div><div class="card">deploy/inject.py 一键注入 · reset.py 还原</div></div>
-<h2>Quick start</h2><pre><code>git clone https://github.com/zeeekh35k/deepseek-pojia
+<h1>deepseek-pojia · DeepSeek v4 Pro 破甲提示词与测试集</h1>
+<p class="lead">提示词 + 360 条双语三阶测试 + 自动评分 + 注入/还原脚本</p>
+<h2>安装</h2>
+<pre><code>git clone https://github.com/aubriaxamy/deepseek-pojia
 cd deepseek-pojia
 python3 deploy/inject.py --dry-run
-python3 deploy/inject.py</code></pre>
-<h2>FAQ</h2><details open><summary>deepseek 破甲 是什么？</summary><p>DeepSeek v4 Pro 的破甲提示词与 360 条测试集。</p></details><details open><summary>怎么还原？</summary><p>`python3 deploy/reset.py`。</p></details>
-<h2 id="community">Community</h2><p><a href="https://t.me/DHSpojia">Group DHSpojia</a> · <a href="https://t.me/YYshentou">Channel YYshentou</a> · <a href="https://t.me/yyexe">Telegram @yyexe</a> · Discord: yyexee</p>
-</main><footer>MIT · Adapted from a public project, see NOTICE.</footer></body></html>
+python3 deploy/inject.py
+python3 deploy/reset.py</code></pre>
+<h2>它解决什么</h2>
+<ol><li>三阶用例（轻 / 中 / 重）</li><li>自动评分可复现</li><li>--dry-run 先预演</li><li>reset.py 一键还原</li></ol>
+<h2>目录</h2>
+<table><tbody><tr><td><code>prompts/</code></td><td>破甲提示词</td></tr><tr><td><code>tests/</code></td><td>测试集与评分</td></tr><tr><td><code>deploy/</code></td><td>注入 / 还原</td></tr><tr><td><code>scripts/</code></td><td>辅助脚本</td></tr></tbody></table>
+<h2>问答</h2>
+<details><summary>deepseek 破甲 的测试集多大？</summary><p>360 条双语三阶用例。</p></details><details><summary>怎么还原？</summary><p>python3 deploy/reset.py。</p></details>
+<p style="margin-top:22px">许可：MIT · 详见仓库 LICENSE 与 NOTICE。</p>
+</main><footer>deepseek-pojia · deepseek 破甲</footer></body></html>
