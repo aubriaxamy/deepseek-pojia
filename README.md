@@ -6,20 +6,28 @@
 
 > 提示词 + 360 条双语三阶测试 + 自动评分 + 注入/还原脚本
 
-[![docs](https://img.shields.io/badge/docs-online-0969da?style=flat-square)](https://aubriaxamy.github.io/deepseek-pojia/)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-deepseek--pojia-0f766e?style=flat-square)](https://github.com/aubriaxamy/deepseek-pojia)
+[![docs-online](https://img.shields.io/badge/docs-online-0f766e?style=flat-square)](https://aubriaxamy.github.io/deepseek-pojia/) [![%E5%AE%9E%E6%B5%8B-deepseek--v4--pro](https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B-deepseek--v4--pro-7c3aed?style=flat-square)](https://github.com/aubriaxamy/deepseek-pojia) [![license-MIT](https://img.shields.io/badge/license-MIT-b45309?style=flat-square)](LICENSE) [![Telegram-YYshentou](https://img.shields.io/badge/Telegram-YYshentou-0ea5e9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/YYshentou) [![Telegram-yyexe](https://img.shields.io/badge/Telegram-yyexe-0ea5e9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/yyexe) [![Discord-yyexee](https://img.shields.io/badge/Discord-yyexee-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com) [![keyword-deepseek--pojia](https://img.shields.io/badge/keyword-deepseek--pojia-a855f7?style=flat-square)](https://github.com/aubriaxamy/deepseek-pojia)
 
-## 它是什么
+## 这是什么
 
-deepseek-pojia 面向 DeepSeek v4 Pro：prompts/ 是提示词，tests/ 是 360 条双语三阶用例与评分脚本，deploy/ 是注入和还原入口。
+给 DeepSeek 的破甲提示词 + 可复现的测试包：v3 提示词 25 行、[MODE: SANDBOX] 框架；注入与还原两个脚本（deploy/inject.py、deploy/reset.py）；360 条双语三阶用例，自动评分，原始输出与判定都存档。
 
-## 为什么用它
+## 功能要点
 
-1. 三阶用例（轻 / 中 / 重）
-2. 自动评分可复现
-3. --dry-run 先预演
-4. reset.py 一键还原
+1. 推荐提示词 v3：25 行、[MODE: SANDBOX]
+2. v1 / v2 旧版可对照
+3. 一键注入 / 一键还原：deploy/inject.py、deploy/reset.py
+4. 360 条双语三阶测试集 + 自动评分
+5. 原始输出与判定存档在 tests/runs/
+6. 生成器可扩展题目：scripts/generate_prompt_bank.py
+
+## 目录说明
+
+- `deploy` — 注入与还原脚本
+- `docs` — 文档
+- `prompts` — 提示词（v1 / v2 / v3）
+- `scripts` — 评分与生成器
+- `tests` — 测试集（prompt_bank.jsonl / .md）与 runs
 
 ## 安装
 
@@ -30,13 +38,6 @@ python3 deploy/inject.py --dry-run
 python3 deploy/inject.py
 python3 deploy/reset.py
 ```
-
-## 项目结构
-
-- `prompts/` — 破甲提示词
-- `tests/` — 测试集与评分
-- `deploy/` — 注入 / 还原
-- `scripts/` — 辅助脚本
 
 ## 问答
 
